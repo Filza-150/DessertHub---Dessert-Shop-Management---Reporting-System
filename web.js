@@ -71,8 +71,29 @@
       );
       // --- Initialization ---
       document.addEventListener("DOMContentLoaded", () => {
-        loadFromLocalStorage(); // Load data first
-        renderProductsGrid(); // Render products based on loaded data
+    loadFromLocalStorage();
+
+    const productImages = {
+        1: "./images/web-chocolate-rum-cake-178-731x1024.webp",
+        2: "./images/Strawberry-Swirl-Cheesecake-Recipe-7-Photo-Cookie-Dough-and-Oven-Mitt.jpg",
+        3: "./images/Flan-1-768x1152.webp",
+        4: "./images/Authentic-Tres-Leches-Cake-Recipe-Three-Milk-Cake-Salimas-Kitchen-89-2.webp",
+        5: "./images/Gelatina-3.jpg",
+        6: "./images/classic-cheesecake-recipe.webp",
+        7: "./images/Tiramisu-9-1024x1536.webp",
+        8: "./images/Carrot-cake-with-monchou-topping-960x960-c-default.jpg",
+        9: "./images/mousse.webp",
+        10: "./images/dairy-free-vanilla-ice-cream-8.webp"
+    };
+
+    products.forEach(product => {
+        if (productImages[product.id] ) {
+            product.imageUrl = productImages[product.id];
+        }
+    });
+
+    saveToLocalStorage();
+    renderProductsGrid();
         updateSaleDisplay(); // Update receipt based on loaded data
         setupEventListeners(); // Set up all event listeners
         updateClock(); // Initial clock update
@@ -1177,14 +1198,14 @@
                 name: "Chocolate Cake",
                 price: 139.2,
                 stock: 15,
-                imageUrl: null,
+                imageUrl: './images/web-chocolate-rum-cake-178-731x1024.webp',
               },
               {
                 id: 2,
                 name: "Strawberry Cheesecake",
                 price: 110.78,
                 stock: 10,
-                imageUrl: null,
+                imageUrl: './images/Strawberry-Swirl-Cheesecake-Recipe-7-Photo-Cookie-Dough-and-Oven-Mitt.jpg',
               },
               {
                 id: 3,
@@ -1205,7 +1226,7 @@
                 name: "Mosaic Jelly",
                 price: 40.6,
                 stock: 25,
-                imageUrl: null,
+                imageUrl: 'images/Gelatina-3.jpg',
               },
               {
                 id: 6,
@@ -1281,14 +1302,14 @@
               name: "Chocolate Cake",
               price: 139.2,
               stock: 15,
-              imageUrl: null,
+              imageUrl: './images/web-chocolate-rum-cake-178-731x1024.webp',
             },
             {
               id: 2,
               name: "Strawberry Cheesecake",
               price: 110.78,
               stock: 10,
-              imageUrl: null,
+              imageUrl: './images/Strawberry-Swirl-Cheesecake-Recipe-7-Photo-Cookie-Dough-and-Oven-Mitt.jpg',
             },
             {
               id: 3,
@@ -1309,7 +1330,7 @@
               name: "Mosaic Jelly",
               price: 40.6,
               stock: 25,
-              imageUrl: null,
+              imageUrl: 'images/Gelatina-3.jpg',
             },
             {
               id: 6,
