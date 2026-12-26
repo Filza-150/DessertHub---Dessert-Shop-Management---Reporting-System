@@ -85,7 +85,7 @@
         9: "./images/mousse.webp",
         10: "./images/dairy-free-vanilla-ice-cream-8.webp"
     };
-
+ 
     products.forEach(product => {
         if (productImages[product.id] ) {
             product.imageUrl = productImages[product.id];
